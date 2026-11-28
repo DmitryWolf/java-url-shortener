@@ -1,0 +1,10 @@
+/target/
+/data/
+/config/application-wsl.properties
+/.idea/
+/.vscode/
+*.iml
+*.class
+__pycache__/
+*.pyc
+.DS_Store

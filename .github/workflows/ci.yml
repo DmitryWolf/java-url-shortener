@@ -1,0 +1,26 @@
+name: Java CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6.0.0
+        with:
+          distribution: temurin
+          java-version: '11'
+          cache: maven
+      - name: Check source formatting
+        run: python3 tools/check_style.py
+      - name: Compile, test and package
+        run: mvn --batch-mode --no-transfer-progress clean verify
